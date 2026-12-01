@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="איור דיוקן של יפעת, פרסונה בדיונית">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#DCE3EE"/><stop offset="1" stop-color="#A9BBD3"/></radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3CDB4"/><stop offset="1" stop-color="#DDA88B"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B4430"/><stop offset="1" stop-color="#3E2519"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B49AC9"/><stop offset="1" stop-color="#77486F"/></linearGradient>
+    <clipPath id="c"><circle cx="120" cy="120" r="120"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="240" height="240" fill="url(#bg)"/>
+    <!-- hair back, long and wavy -->
+    <path d="M58 112c-6 40-2 78 6 118h112c8-40 12-78 6-118-6-44-34-70-62-70s-56 26-62 70z" fill="url(#hair)"/>
+    <!-- shoulders -->
+    <path d="M30 240c4-42 36-62 90-62s86 20 90 62z" fill="url(#top)"/>
+    <path d="M98 178c4 12 12 18 22 18s18-6 22-18" fill="none" stroke="#5A2F74" stroke-width="3" opacity=".35"/>
+    <!-- neck -->
+    <path d="M104 150h32v30c-6 8-26 8-32 0z" fill="#D9A285"/>
+    <!-- face -->
+    <ellipse cx="120" cy="112" rx="40" ry="48" fill="url(#skin)"/>
+    <!-- hair front: side part with soft waves -->
+    <path d="M80 104c2-34 20-52 42-52 26 0 42 20 40 50-10-18-26-28-46-30-8 14-22 26-36 32z" fill="url(#hair)"/>
+    <path d="M80 104c-6 26-2 52 4 70-10-4-16-30-14-52z" fill="#4A2C1E"/>
+    <path d="M160 100c6 26 4 54-4 74 12-6 16-32 12-56z" fill="#4A2C1E"/>
+    <!-- brows -->
+    <path d="M96 100q9-5 18-1" stroke="#4A2C1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M128 99q9-4 18 1" stroke="#4A2C1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- eyes -->
+    <ellipse cx="105" cy="112" rx="4.5" ry="5" fill="#3B2A22"/>
+    <ellipse cx="137" cy="112" rx="4.5" ry="5" fill="#3B2A22"/>
+    <circle cx="106.5" cy="110.5" r="1.4" fill="#F4EEF9"/><circle cx="138.5" cy="110.5" r="1.4" fill="#F4EEF9"/>
+    <!-- nose, cheeks, mouth -->
+    <path d="M121 116q-4 12 1 15" stroke="#C48B70" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="98" cy="128" rx="7" ry="4" fill="#E79C9A" opacity=".45"/>
+    <ellipse cx="144" cy="128" rx="7" ry="4" fill="#E79C9A" opacity=".45"/>
+    <path d="M109 139q12 9 24 0" stroke="#A4505C" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- small earring -->
+    <circle cx="80" cy="124" r="3" fill="#C7B5E8"/>
+  </g>
+</svg>
