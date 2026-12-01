@@ -68,9 +68,9 @@
   .c-logo-wrap { position: relative; justify-self: center; width: min(100%, 488px); }
   .c-logo { display: block; width: 100%; height: auto; aspect-ratio: 366 / 129; filter: drop-shadow(0 14px 24px rgba(43,26,58,.45)); }
   .c-hand { position: absolute; z-index: 2; inset-inline-start: -14%; top: 50%; width: 38%; transform: translateY(-50%); pointer-events: none; filter: drop-shadow(0 10px 18px rgba(43,26,58,.4)); }
-  .c-copy { display: grid; gap: .7rem; text-align: right; }
-  .c-copy h1 { font-size: clamp(1.9rem, 3.3vw, 2.8rem); color: #FBF8FD; text-shadow: 0 2px 14px rgba(43,26,58,.35); }
-  .c-copy p { font-size: 1.12rem; line-height: 1.55; color: #F1E9F7; max-width: 30ch; text-shadow: 0 1px 10px rgba(43,26,58,.4); }
+  .c-copy { display: grid; gap: .7rem; text-align: right; background: rgba(43,26,58,.46); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 22px; padding: clamp(1rem, 2vw, 1.4rem) clamp(1.1rem, 2.2vw, 1.6rem); }
+  .c-copy h1 { font-size: clamp(1.9rem, 3.3vw, 2.8rem); color: #fff; text-shadow: 0 2px 14px rgba(43,26,58,.45); }
+  .c-copy p { font-size: 1.15rem; line-height: 1.55; font-weight: 600; color: #fff; max-width: 30ch; text-shadow: 0 1px 8px rgba(43,26,58,.6); }
   .c-meta { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.7rem, 1.6vw, 1.1rem); }
   .c-meta div { background: #fff; border-radius: 16px; padding: .85rem 1.1rem; box-shadow: 0 12px 26px -18px rgba(43,26,58,.7); }
   .c-meta dt { font-size: .8rem; font-weight: 700; color: var(--mauve); }
@@ -268,18 +268,44 @@
   /* prototype */
   .proto { background: var(--plum); color: #F4EEF7; border-top: none; }
   .proto h2 { color: #fff; }
-  .proto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .proto-head { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.2rem, 4vw, 3rem); align-items: center; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .task-lead { background: var(--paper); color: var(--ink); border-radius: 24px; padding: 1.1rem 1.4rem; display: grid; gap: .35rem; }
+  .task-lead span { font-size: .85rem; font-weight: 700; color: var(--mauve); }
+  .task-lead p { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.3; color: var(--plum); }
+  .task-lead small { font-size: .95rem; color: var(--ink-soft); }
+  .proto-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
   .try-list { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .55rem; }
   .try-list li { background: rgba(244,238,249,.1); border-radius: 14px; padding: .65rem 1rem; font-size: .98rem; line-height: 1.5; color: #EDE4F5; }
   .try-list b { display: block; color: #F4EEF9; font-size: 1.02rem; }
-  .try { font-size: 1.1rem; color: #fff; background: rgba(255,255,255,.08); border-radius: 14px; padding: .9rem 1.1rem; margin-top: 1.2rem; }
+  .try-list .note { display: block; font-size: .9rem; color: #D9CBE5; margin-top: .2rem; }
+  .try-list a { color: #fff; font-weight: 700; font-size: .92rem; }
   .btn { display: inline-flex; align-items: center; justify-content: center; font: 700 1.15rem var(--body); padding: .9rem 2rem; border-radius: 999px; border: 0; background: var(--tint); color: var(--plum); text-decoration: none; margin-top: 1rem; }
-  .btn[aria-disabled="true"] { background: transparent; color: #E5D9EC; border: 2px dashed rgba(255,255,255,.55); cursor: not-allowed; }
-  .proto-frame { width: 100%; aspect-ratio: 9 / 16; max-height: 740px; border-radius: 30px; overflow: hidden; }
-  .proto-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-  .proto-empty { height: 100%; display: grid; place-items: center; text-align: center; padding: 2rem; border: 2px dashed rgba(255,255,255,.4); border-radius: 30px; }
-  .proto-empty b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.3rem; color: #fff; }
-  .proto .flag { color: #FFE2A8; background: rgba(255,226,168,.12); border-color: rgba(255,226,168,.6); }
+  .btn:hover { background: #fff; }
+  .task-lead .btn-mobile { display: none; background: var(--plum); color: #fff; justify-self: start; margin-top: .5rem; }
+  .proto-stage { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.6rem); align-items: start; }
+  .proto-stage h3 { color: #fff; font-size: 1.05rem; margin-bottom: .6rem; }
+  .proto-preview { display: grid; gap: .2rem; justify-items: center; }
+  .proto-preview img { border-radius: 26px; border: 1px solid rgba(255,255,255,.25); box-shadow: 0 18px 40px -22px rgba(0,0,0,.6); }
+  .proto-preview .btn { width: 100%; margin-top: .9rem; }
+  .proto-frame { position: relative; width: 100%; aspect-ratio: 390 / 844; border-radius: 26px; overflow: hidden; background: #3E1F52; }
+  .proto-frame .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; filter: blur(2px); }
+  .proto-frame .facade { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; padding: 1.2rem; text-align: center; }
+  .proto-frame .facade button { font: 700 1.05rem var(--body); padding: .8rem 1.4rem; border-radius: 999px; border: 2px solid #fff; background: rgba(43,26,58,.7); color: #fff; cursor: pointer; }
+  .proto-frame .facade button:hover { background: var(--plum); }
+  .proto-frame .facade p { font-size: .9rem; color: #fff; background: rgba(43,26,58,.7); border-radius: 10px; padding: .3rem .7rem; }
+  .proto-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .proto-frame.live .poster, .proto-frame.live .facade { display: none; }
+  .proto-fallback { font-size: .88rem; color: #D9CBE5; margin-top: .6rem; text-align: center; }
+  .proto-fallback a { color: #fff; }
+  .sim { display: inline-block; vertical-align: middle; font-family: var(--body); font-size: .8rem; font-weight: 700; color: #7A4A00; background: #FFF1D6; border: 1px solid #E9C27A; border-radius: 999px; padding: .1rem .7rem; margin-inline-start: .4rem; }
+  .moment { font-size: 1rem; line-height: 1.5; }
+  .moment a { font-weight: 700; white-space: nowrap; }
+  .req-status { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .5rem; max-width: 22rem; }
+  .req-status li { border-radius: 12px; padding: .55rem .9rem; font-size: .98rem; border: 1px dashed var(--line); }
+  .req-status li b { display: block; }
+  .req-status li span { font-size: .88rem; color: var(--ink-soft); }
+  .req-status li.now { background: var(--peri-wash); border: 1px solid var(--peri); }
+  .req-status li.now b { color: var(--ocean); }
 
   footer { padding-block: 2.5rem; color: var(--ink-soft); font-size: .9rem; border-top: 1px solid var(--line); }
   footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -300,6 +326,8 @@
     .story { grid-template-columns: repeat(2, 1fr); }
     .ds { grid-template-columns: repeat(2, 1fr); }
     .personas { grid-template-columns: 1fr; }
+    .proto-head { grid-template-columns: 1fr; }
+    .proto-stage { order: -1; width: 100%; max-width: 640px; margin-inline: auto; }
   }
   @media (max-width: 680px) {
     .cover { padding: 1rem 1rem 6.4rem; }
@@ -316,6 +344,8 @@
     .insight { grid-template-columns: 1fr; }
     .ba, .icons-ba { grid-template-columns: 1fr; } .ba .arrow, .icons-ba .arrow { transform: rotate(-90deg); }
     .deliver-list { grid-template-columns: repeat(2, 1fr); }
+    .proto-stage { grid-template-columns: 1fr; max-width: 340px; margin-inline: auto; }
+    .task-lead .btn-mobile { display: inline-flex; }
   }
 </style>
 </head>
@@ -457,19 +487,12 @@
           </div>
           <q>בדיוק כשאני הכי צריכה לזכור את הגוון, אני לא מצליחה.</q>
           <div>
-            <h4>הסיפור שלה</h4>
-            <ol class="beats">
-              <li>היא אוהבת לשמור על רצף של גוונים, ולא להתחיל מאפס בכל ביקור.</li>
-              <li>מגיע הביקור הבא. היא רוצה בדיוק את הגוון מהפעם הקודמת.</li>
-              <li>גם היא וגם המניקוריסטית לא זוכרות. יש רק זיכרון, או תמונה אקראית.</li>
-              <li>הן בוחרות משהו "דומה". התוצאה לא בדיוק מה שרצתה.</li>
-            </ol>
+            <h4>הרגע שלה</h4>
+            <p class="moment">היא שומרת על רצף גוונים מביקור לביקור, ובתור הבא רוצה בדיוק את הגוון מהפעם הקודמת. <a href="#journey-yifat">למסע שלה ←</a></p>
           </div>
           <div>
             <h4>מה כואב לה</h4>
             <ul class="pains">
-              <li>"לפעמים המניקוריסטית שלי לא זוכרת בדיוק מה היה לי בפעם הקודמת, וגם אני לא תמיד זוכרת."</li>
-              <li>"אין לי דרך מסודרת לבדוק. רק זיכרון או תמונה אקראית שאולי בכלל לא צילמתי."</li>
               <li>"כשהתוצאה לא בדיוק מה שרציתי, זה מאכזב. גם אם זה לא נורא, זה מצטבר."</li>
             </ul>
           </div>
@@ -482,20 +505,14 @@
           </div>
           <q>בדיוק מצאתי לק שמתאים לי מושלם, ועכשיו אין לי מושג איך למצוא אותו שוב.</q>
           <div>
-            <h4>הסיפור שלה: הציפורן שנשברה במשמרת</h4>
-            <ol class="beats">
-              <li>משמרת ערב עמוסה. תוך כדי נשיאת מגש, ציפורן נשברת.</li>
-              <li>היא שמה לב לנזק רק כשהיא כבר בבית, עייפה.</li>
-              <li>היא זוכרת כמה אהבה את הגוון, ורוד־אפרפר עדין, אבל לא את השם שלו.</li>
-              <li>בגלריה יש רק תמונה מטושטשת. היא שוקלת לשאול את המניקוריסטית "מה היה הלק שהיה לי בפעם שעברה?" ומקווה שהיא תזכור.</li>
-            </ol>
+            <h4>הרגע שלה</h4>
+            <p class="moment">ציפורן נשברת במשמרת. היא זוכרת ורוד־אפרפר עדין שאהבה, אבל לא את השם שלו. <a href="#journey-noa">למסע שלה ←</a></p>
           </div>
           <div>
             <h4>מה כואב לה</h4>
             <ul class="pains">
               <li>ציפורניים נשברות לה לעיתים קרובות, בגלל העבודה. לחזור לאותו גוון זה צורך שחוזר על עצמו.</li>
               <li>באמצע משמרת אין לה זמן, או ראש, לתעד.</li>
-              <li>ברגע הדחוף היא תלויה לגמרי בזיכרון של מישהי אחרת.</li>
             </ul>
           </div>
           <div class="needs"><span>מהירות</span><span>בלי טפסים ארוכים</span><span>בלי ניסוי וטעייה</span></div>
@@ -539,7 +556,7 @@
       </div>
     </div>
 
-    <div class="sub">
+    <div class="sub" id="journey-noa">
       <h3>מסע המשתמש של נועה</h3>
       <div class="journey" role="region" aria-label="מפת מסע המשתמש של נועה" tabindex="0">
         <div class="journey-grid">
@@ -570,7 +587,7 @@
       <p class="muted small" style="margin-top:.6rem">פרסונה בדיונית. עקומת הרגש היפותטית.</p>
     </div>
 
-    <div class="sub">
+    <div class="sub" id="journey-yifat">
       <h3>מסע המשתמש של יפעת</h3>
       <div class="journey" role="region" aria-label="מפת מסע המשתמש של יפעת" tabindex="0" style="margin-top:.8rem">
         <div class="journey-grid">
@@ -613,10 +630,10 @@
     </div>
 
     <div class="sub">
-      <h3>מתמונה לגוון: בחירת תמונה וזיהוי <bdi>AI</bdi>, כהדמיה</h3>
+      <h3>מתמונה לגוון: בחירת תמונה וזיהוי גוון <span class="sim">הדמיה, לא זיהוי אמיתי</span></h3>
       <div class="happy happy3">
         <figure><img class="phone" src="img/log-photo-pick.png" width="390" height="844" loading="lazy" alt="בחירת תמונה: גלריית תמונות, הדמיה. בדמו זה נשתמש בתמונת דוגמה בלבד"><figcaption><strong>בחירת תמונה</strong> תמונת דוגמה בלבד</figcaption></figure>
-        <figure><img class="phone" src="img/log-ai.png" width="392" height="844" loading="lazy" alt="זיהוי גוון מתמונה, הדמיית AI: שלושה גוונים קרובים מהקטלוג"><figcaption><strong>זיהוי גוון</strong> מסומן "הדמיית AI"</figcaption></figure>
+        <figure><img class="phone" src="img/log-ai.png" width="392" height="844" loading="lazy" alt="זיהוי גוון מתמונה, הדמיית AI: שלושה גוונים קרובים מהקטלוג"><figcaption><strong>זיהוי גוון, כהדמיה</strong> מסומן "הדמיית AI" במסך עצמו</figcaption></figure>
         <figure><img class="phone" src="img/log-form-own.png" width="390" height="844" loading="lazy" alt="תיעוד מניקור בלי תמונה, עם שם גוון משלי: ורוד עדין"><figcaption><strong>בלי תמונה</strong> שם גוון משלי</figcaption></figure>
       </div>
       <p class="muted small" style="margin-top:1rem">אין זיהוי צבע אמיתי. המסך אומר זאת במפורש: "זו הדמיה ולא זיהוי אמיתי", וההתאמות קבועות מהקטלוג.</p>
@@ -663,10 +680,10 @@
     <div class="story">
       <div><b>התחלתי</b><p>קביעה מלאה באפליקציה</p></div>
       <div><b>מה עלה</b><p>בראיון: היא מאשרת בעצמה, בוואטסאפ</p></div>
-      <div><b>מה השתנה</b><p>נשמר באפליקציה, נשלח לאישור</p></div>
+      <div><b>מה השתנה</b><p>בקשה שמוכנה לשליחה, ונשלחת בוואטסאפ לאישור</p></div>
       <div><b>למה</b><p>יומן פיזי. אין מקור לזמינות</p></div>
     </div>
-    <p class="muted small" style="margin-top:.8rem">הערת חוקרת: התובנה עלתה בראיון שערכתי, לא בסיכום הכתוב. לא ציטוט.</p>
+    <p class="muted small" style="margin-top:.8rem">התובנה עלתה בשיחה בראיון ולא מופיעה בסיכום הכתוב, ולכן היא מובאת כאן בניסוח שלי ולא כציטוט.</p>
 
     <div class="sub">
       <h3>אייקונים בניווט</h3>
@@ -773,9 +790,14 @@
     </div>
 
     <div class="sub callout">
-      <div class="crop"><img src="img/details.png" width="390" height="844" loading="lazy" alt="פרטי התור: התור נקבע! סוג טיפול, תאריך, שעה, תזכורות, השראה, ושליחה בוואטסאפ"></div>
+      <div class="crop"><img src="img/details.png" width="390" height="844" loading="lazy" alt="מסך פרטי התור: הודעה שהתור נשמר באפליקציה ויאושר סופית לאחר אישור מליטל, פרטי הטיפול, וכפתור שליחה בוואטסאפ"></div>
       <div>
-        <h3>פרטי התור, נבדק מול פיגמה</h3>
+        <h3>מה יוצא בבקשת התור</h3>
+        <p class="muted" style="margin-top:.6rem;max-width:34ch">הבקשה נשמרת באפליקציה ונשלחת למניקוריסטית בוואטסאפ. היא מאשרת בעצמה, מול היומן שלה.</p>
+        <ol class="req-status" aria-label="סטטוס הבקשה">
+          <li class="now"><b>הבקשה מוכנה לשליחה</b><span>אחרי האישור במסך הסיכום, לפני השליחה</span></li>
+          <li><b>ממתין לאישור</b><span>רק אחרי שהבקשה נשלחה בוואטסאפ</span></li>
+        </ol>
         <ul class="labels">
           <li><span>סוג טיפול</span><b>מניקור ג'ל</b></li>
           <li><span>תאריך</span><b>23.11.2026</b></li>
@@ -836,7 +858,7 @@
       <div class="test-task">
         <h4>הצעד הבא: בדיקת שימושיות</h4>
         <p>"תעדי את המניקור, ואחר כך מצאי אותו שוב."</p>
-        <span class="muted small">עוד לא נבדק. אין מדדי הצלחה.</span>
+        <span class="muted small">בדיקת שימושיות עם משתמשות עדיין לא נערכה, ולכן אין עדיין מדדי הצלחה.</span>
       </div>
     </div>
   </div>
@@ -844,19 +866,49 @@
 
 <!-- PROTOTYPE -->
 <section id="prototype" class="proto">
-  <div class="wrap proto-grid">
-    <div>
+  <div class="wrap">
+    <div class="proto-head">
       <h2>התנסו בפרוטוטייפ</h2>
-      <ul class="try-list">
-        <li><b>תיעוד מניקור</b>הוספה ← תיעוד ידני ← שמירת המניקור</li>
-        <li><b>מתמונה לגוון (הדמיה)</b>הוספה ← זיהוי גוון מתמונה ← בחירת התמונה ← בחירת גוון ← שמירת המניקור ← לגלריה שלי</li>
-        <li><b>קביעת תור</b>קביעה ← המשכי לסיכום ← אישור וקביעת תור</li>
-        <li><b>הפרופיל והקמע</b>בתצוגה המלאה, ברשימת ה־Flows: עיצוב הקמע בסטודיו ← בחירת צבע ← שמירה, והקמע החדש מופיע בפרופיל</li>
-      </ul>
-      <a class="btn" id="proto-btn" href="#prototype" aria-disabled="true">פתיחת הפרוטוטייפ</a>
-      <p id="proto-missing" style="margin-top:1rem"><span class="flag">קישור חסר</span></p>
+      <div class="task-lead">
+        <span>משימה ראשונה</span>
+        <p>תעדי מניקור, ואז מצאי שוב את הגוון ששמרת.</p>
+        <small>הוספה ← תיעוד ידני ← גוון מהקטלוג ← שמירת המניקור ← לגלריה שלי</small>
+        <a class="btn btn-mobile" href="https://www.figma.com/proto/yAWORC0NfEc6mLQdOh10xF/%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA-%D7%9C%D7%A7---16.11.26?node-id=1-859&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A859&amp;show-proto-sidebar=1" target="_blank" rel="noopener">פתיחת הפרוטוטייפ</a>
+      </div>
     </div>
-    <div class="proto-frame" id="proto-frame"><div class="proto-empty"><b>כאן יוטמע הפרוטוטייפ</b></div></div>
+
+    <div class="proto-grid">
+      <div>
+        <h3 style="color:#fff">עוד מסלולים לנסות</h3>
+        <ul class="try-list">
+          <li><b>מבחירת תמונה</b>הוספה ← בחירת תמונה ← בחירת התמונה ← שמירת המניקור ← לגלריה שלי<span class="note">תמונת דוגמה בלבד. הגוון נשמר כ"לא ידוע" ואפשר להשלים אותו אחר כך.</span></li>
+          <li><b>זיהוי גוון מתמונה <span class="sim">הדמיה</span></b>הוספה ← זיהוי גוון מתמונה ← בחירת התמונה ← בחירת גוון ← שמירת המניקור ← לגלריה שלי<span class="note">אין זיהוי צבע אמיתי. שלוש ההתאמות קבועות מראש מהקטלוג.</span></li>
+          <li><b>בקשת תור</b>קביעה ← יום ושעה ← המשכי לסיכום ← אישור<span class="note">בסוף מופיעים פרטי הבקשה. הסטטוס הוא "הבקשה מוכנה לשליחה" עד השליחה בוואטסאפ, ורק אחריה "ממתין לאישור". השליחה עצמה לא מחוברת בפרוטוטייפ.</span></li>
+          <li><b>הסטודיו של הקמע</b>עיצוב הקמע בסטודיו ← קריסטל, עיניים, קולר ותליון, אביזרים ← שמירה, והקמע המעודכן מופיע בפרופיל<span class="note"><a href="https://www.figma.com/proto/yAWORC0NfEc6mLQdOh10xF/%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA-%D7%9C%D7%A7---16.11.26?node-id=210-3426&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=210%3A3426&amp;show-proto-sidebar=1" target="_blank" rel="noopener">פתיחה ישירה בפרופיל</a></span></li>
+          <li><b>מההתחלה</b>ספלאש ← Onboarding ← הרשמה<span class="note"><a href="https://www.figma.com/proto/yAWORC0NfEc6mLQdOh10xF/%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA-%D7%9C%D7%A7---16.11.26?node-id=1-683&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A683&amp;show-proto-sidebar=1" target="_blank" rel="noopener">פתיחה ישירה בספלאש</a></span></li>
+        </ul>
+      </div>
+
+      <div class="proto-stage">
+        <figure class="proto-preview">
+          <h3>מסך הבית הסופי</h3>
+          <img src="img/home.png" width="390" height="844" alt="מסך הבית הסופי של LacBits: המניקור האחרון בוורוד עתיק 247, כרטיס קביעת תור וכפתור הוספה בסרגל הניווט">
+          <a class="btn" href="https://www.figma.com/proto/yAWORC0NfEc6mLQdOh10xF/%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA-%D7%9C%D7%A7---16.11.26?node-id=1-859&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A859&amp;show-proto-sidebar=1" target="_blank" rel="noopener">פתיחת הפרוטוטייפ</a>
+          <figcaption style="color:#D9CBE5;text-align:center">נפתח בפיגמה, בלשונית חדשה, במסך הבית</figcaption>
+        </figure>
+        <div>
+          <h3>הפרוטוטייפ החי</h3>
+          <div class="proto-frame" id="proto-frame">
+            <img class="poster" src="img/home.png" width="390" height="844" alt="">
+            <div class="facade">
+              <button type="button" id="proto-live" data-src="https://embed.figma.com/proto/yAWORC0NfEc6mLQdOh10xF/%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA-%D7%9C%D7%A7---16.11.26?node-id=1-859&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A859&amp;show-proto-sidebar=0&amp;embed-host=lacbits-case-study&amp;footer=false">הפעלה כאן, בתוך העמוד</button>
+              <p>נטען מפיגמה, לפעמים עד דקה</p>
+            </div>
+          </div>
+          <p class="proto-fallback" id="proto-status" aria-live="polite">אפשר גם <a href="https://www.figma.com/proto/yAWORC0NfEc6mLQdOh10xF/%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA-%D7%9C%D7%A7---16.11.26?node-id=1-859&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A859&amp;show-proto-sidebar=1" target="_blank" rel="noopener">לפתוח בלשונית חדשה</a></p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -870,31 +922,25 @@
 </footer>
 
 <script>
-  // Paste the Figma prototype share link here (figma.com/proto/...).
-  const PROTOTYPE_URL = "https://www.figma.com/proto/yAWORC0NfEc6mLQdOh10xF/%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%99%D7%AA-%D7%9C%D7%A7---16.11.26?node-id=1-859&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A859&show-proto-sidebar=0";
-
+  // Live Figma embed. Figma shows a blank white loader for 10–30 s and sends no "ready" signal,
+  // so the embed starts on request, while the static preview and "Open prototype" link stay beside it.
   (function prototype() {
-    if (!PROTOTYPE_URL) return;
-    const btn = document.getElementById("proto-btn");
-    // The button opens the full player with the Flows list, so the profile & mascot flow is reachable too.
-    btn.href = PROTOTYPE_URL.replace("show-proto-sidebar=0", "show-proto-sidebar=1"); btn.target = "_blank"; btn.rel = "noopener";
-    btn.removeAttribute("aria-disabled");
-    document.getElementById("proto-missing").remove();
     const frame = document.getElementById("proto-frame");
-    let embed = null;
-    // Figma Embed Kit 2.0 (embed.figma.com) supports footer=false, which hides the file-name strip under the player.
-    try {
-      const u = new URL(PROTOTYPE_URL);
-      if (/(^|\.)figma\.com$/.test(u.hostname)) {
-        u.hostname = "embed.figma.com";
-        u.searchParams.delete("t");
-        u.searchParams.set("embed-host", "lacbits-case-study");
-        u.searchParams.set("footer", "false");
-        embed = u.toString();
-      }
-    } catch (e) {}
-    if (embed) frame.innerHTML = '<iframe title="הפרוטוטייפ של LacBits" src="' + embed + '" allow="fullscreen" allowfullscreen loading="lazy"></iframe>';
-    else frame.remove();
+    const btn = document.getElementById("proto-live");
+    if (!frame || !btn) return;
+    btn.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.title = "הפרוטוטייפ החי של LacBits";
+      iframe.src = btn.dataset.src;
+      iframe.allow = "fullscreen";
+      frame.appendChild(iframe);
+      frame.classList.add("live");
+      const s = document.getElementById("proto-status");
+      const link = s.querySelector("a");
+      s.textContent = "פיגמה נטענת. המסך יכול להישאר לבן עד דקה. ";
+      link.textContent = "פתיחה בלשונית חדשה";
+      s.appendChild(link);
+    });
   })();
 
   // Case-study demo: shade picker, using the prototype's demo catalog
